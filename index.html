@@ -261,23 +261,4 @@ h2{font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.2;color:#102a43;margin:0 0 2
     <section class="page " data-page="35" aria-label="Halaman 35" hidden>
       <div class="page-kicker">PENUTUP</div>
       <h2>Daftar Pustaka</h2>
-      <div class="page-content"><p>Committee on Publication Ethics. (2016). Text recycling guidelines. https://publicationethics.org/resources/guidelines/text-recycling-guidelines</p><p>Kementerian Pendidikan Nasional. (2010). Peraturan Menteri Pendidikan Nasional Nomor 17 Tahun 2010 tentang Pencegahan dan Penanggulangan Plagiat di Perguruan Tinggi. https://peraturan.bpk.go.id/Details/163898/permendikbud-no-17-tahun-2010</p><p>Republik Indonesia. (2014). Undang-Undang Nomor 28 Tahun 2014 tentang Hak Cipta, khususnya Pasal 44. https://peraturan.bpk.go.id/ (Cari: UU Nomor 28 Tahun 2014 tentang Hak Cipta)</p><p>Catatan: Periksa kembali pedoman sitasi yang diwajibkan oleh dosen atau kampus sebelum naskah dikumpulkan.</p></div>
-      <div class="page-number">36 / 36</div>
-    </section>
- </div>
- <div class="controls">
-  <button id="prev" type="button" disabled>← Sebelumnya</button>
-  <span id="counter">Halaman 1 dari 36</span>
-  <button id="next" type="button">Berikutnya →</button>
- </div>
- <p class="hint">Gunakan tombol untuk berpindah halaman. File ini dapat dibuka di browser dan diunggah sebagai <code>index.html</code> ke GitHub Pages.</p>
-</main>
-<script>
-const pages=[...document.querySelectorAll('.page')];
-let current=0;
-const counter=document.getElementById('counter'),prev=document.getElementById('prev'),next=document.getElementById('next');
-function showPage(n){current=Math.max(0,Math.min(pages.length-1,n));pages.forEach((p,i)=>p.hidden=i!==current);counter.textContent=`Halaman ${current+1} dari ${pages.length}`;prev.disabled=current===0;next.disabled=current===pages.length-1;}
-prev.addEventListener('click',()=>showPage(current-1));next.addEventListener('click',()=>showPage(current+1));
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')showPage(current+1);if(e.key==='ArrowLeft')showPage(current-1);});
-</script>
-</body></html>
+      <div class="page-content"><p>Committee on Publication Ethics. (2016). Text recycling guidelines. https://publicationethics.org/resources/guidelines/text-recycling-guidelines</p><p>Kementerian Pendidikan Nasional. (2010). Peraturan Menteri Pendidikan Nasional Nomor 17 Tahun 2010 tentang Pencegahan dan Penanggulangan Plagiat di Perguruan Tinggi. https://peraturan.bpk.go.id/Details/163898/permendikbud-no-17-tahun-2010</p><p>Republik Indonesia. (2014). Undang-Undang Nomor 28 Tahun 2014 tentang Hak Cipta, khususnya Pasal 44. https://peraturan.bpk.go.id/ (Cari: UU Nomor 28 Tahun 2014 tentang Hak Cipta)</p><p>
