@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Book: Memahami & Menghindari Plagiarisme</title>
+  <link href="https://jsdelivr.net" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-desk: #e9ecef;
+      --paper: #fffdf9;
+      --ink: #1f2937;
+      --accent: #1e3a8a;
+      --accent-soft: #dbeafe;
+      --border-paper: #d6d3d1;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #f8fafc, var(--bg-desk));
+      color: var(--ink);
+      font-family: "Georgia", "Times New Roman", serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .topbar {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #ffffff;
+      border-bottom: 1px solid #dee2e6;
+    }
+
+    .book-stage {
+      perspective: 1800px;
+      max-width: 820px;
+      width: 100%;
+      margin: 1.5rem auto;
+      padding: 0 12px;
+    }
+
+    .book-page {
+      background: var(--paper);
+      border: 1px solid var(--border-paper);
+      border-left: 10px solid var(--accent);
+      border-radius: 6px 14px 14px 6px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14), inset 12px 0 24px rgba(0, 0, 0, 0.03);
+      min-height: 540px;
+      padding: 2.2rem 2rem;
+      display: none;
+      transform-origin: left center;
+    }
+
+    .book-page.active {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      animation: flipIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes flipIn {
+      0% {
+        opacity: 0.25;
+        transform: rotateY(-18deg) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: rotateY(0deg) scale(1);
+      }
+    }
+
+    .cover-page {
+      background: linear-gradient(145deg, #1e3a8a 0%, #0f172a 100%);
+      color: #ffffff;
+      border-left: 12px solid #f59e0b;
+      text-align: center;
+      justify-content: center !important;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-family: system-ui, sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .chapter-label {
+      font-family: system-ui, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .page-title {
+      font-weight: 700;
+      color: #0f172a;
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 0.6rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .page-body {
+      font-size: 1.02rem;
+      line-height: 1.75;
+      text-align: justify;
+    }
+
+    .callout-box {
+      background: #f1f5f9;
+      border-left: 4px solid var(--accent);
+      padding: 0.85rem 1rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.95rem;
+      margin: 1rem 0;
+    }
+
+    .toc-item {
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: system-ui, sans-serif;
+    }
+
+    .toc-item:hover {
+      background: var(--accent-soft);
+    }
+
+    .page-footer {
+      font-family: system-ui, sans-serif;
+      font-size: 0.82rem;
+      color: #64748b;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 0.75rem;
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .nav-controls {
+      font-family: system-ui, sans-serif;
+    }
+
+    @media (max-width: 576px) {
+      .book-page {
+        padding: 1.5rem 1.25rem;
+        min-height: 480px;
+      }
+      .page-body {
+        font-size: 0.96rem;
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="topbar py-2 px-3 shadow-sm">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span class="fw-semibold text-primary">E-Book Literasi Digital</span>
+      <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-outline-secondary btn-sm" onclick="goToPage(1)">Daftar Isi</button>
+        <span class="badge bg-primary-subtle text-primary-emphasis" id="pageIndicator">Halaman 1 / 7</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Area Buku -->
+  <main class="book-stage">
+
+    <!-- HALAMAN 1: SAMPUL -->
+    <section class="book-page cover-page active">
+      <div>
+        <span class="cover-badge mb-3">Modul Literasi Digital & Etika Akademik</span>
+        <h1 class="display-5 fw-bold mt-2 mb-3">Memahami &amp; Menghindari Plagiarisme</h1>
+        <p class="lead text-light opacity-75 mx-auto" style="max-width: 540px;">
+          Panduan Praktis Menjaga Integritas Akademik, Teknik Sitasi, dan Pemanfaatan AI Secara Etis di Era Digital
+        </p>
+        <hr class="border-light opacity-25 my-4 mx-auto" style="max-width: 240px;" />
+        <p class="small mb-1 text-warning fw-semibold">Disusun untuk Tugas Mata Kuliah Literasi Digital</p>
+        <p class="small opacity-75 mb-4">Penulis: [Nama Lengkap Mahasiswa] &bull; NIM: [NIM Anda]</p>
+        <button class="btn btn-warning fw-semibold px-4 py-2" onclick="nextPage()">Mulai Membaca &rarr;</button>
+      </div>
+    </section>
+
+    <!-- HALAMAN 2: DAFTAR ISI -->
+    <section class="book-page">
+      <div>
+        <div class="chapter-label">Navigasi Buku</div>
+        <h2 class="h3 page-title">Daftar Isi</h2>
+        <p class="text-muted small mb-3" style="font-family: system-ui, sans-serif;">
+          Klik salah satu bab di bawah ini untuk langsung berpindah halaman:
+        </p>
+        <div class="list-group">
+          <button type="button" class="list-group-item list-group-item-action toc-item d-flex justify-content-between align-items-center" onclick="goToPage(2)">
+            <span><strong>Bab 1:</strong> Pengertian &amp; Ruang Lingkup Plagiarisme</span>
+            <span class="badge bg-primary rounded-pill">Hal. 3</span>
+          </button>
+          <button type="button" class="list-group-item list-group-item-action toc-item d-flex justify-content-between align-items-center" onclick="goToPage(3)">
+            <span><strong>Bab 2:</strong> Jenis-Jenis Plagiarisme yang Sering Terjadi</span>
+            <span class="badge bg-primary rounded-pill">Hal. 4</span>
+          </button>
+          <button type="button" class="list-group-item list-group-item-action toc-item d-flex justify-content-between align-items-center" onclick="goToPage(4)">
+            <span><strong>Bab 3:</strong> Strategi Pencegahan, Parafrase &amp; Sitasi</span>
+            <span class="badge bg-primary rounded-pill">Hal. 5</span>
+          </button>
+          <button type="button" class="list-group-item list-group-item-action toc-item d-flex justify-content-between align-items-center" onclick="goToPage(5)">
+            <span><strong>Bab 4:</strong> Etika Penggunaan AI &amp; Alat Cek Kemiripan</span>
+            <span class="badge bg-primary rounded-pill">Hal. 6</span>
+          </button>
+          <button type="button" class="list-group-item list-group-item-action toc-item d-flex justify-content-between align-items-center" onclick="goToPage(6)">
+            <span><strong>Penutup:</strong> Daftar Pustaka</span>
+            <span class="badge bg-secondary rounded-pill">Hal. 7</span>
+          </button>
+        </div>
+      </div>
+      <div class="page-footer">
+        <span>Memahami &amp; Menghindari Plagiarisme</span>
+        <span>Halaman 2</span>
+      </div>
+    </section>
+
+    <!-- HALAMAN 3: BAB 1 -->
+    <section class="book-page">
+      <div>
+        <div class="chapter-label">Bab 1</div>
+        <h2 class="h3 page-title">Pengertian &amp; Ruang Lingkup Plagiarisme</h2>
+        <div class="page-body">
+          <p>
+            <strong>Plagiarisme</strong> adalah tindakan mengambil, menyalin, atau menggunakan gagasan, tulisan, data, gambar, maupun karya orang lain dan mengakuinya seolah-olah sebagai karya sendiri tanpa mencantumkan sumber secara jujur dan memadai.
+          </p>
+          <p>
+            Dalam konteks pendidikan tinggi di Indonesia, Peraturan Menteri Pendidikan Nasional Nomor 17 Tahun 2010 menegaskan bahwa plagiat mencakup perbuatan secara sengaja atau tidak sengaja dalam memperoleh nilai untuk suatu karya ilmiah dengan mengutip sebagian atau seluruh karya pihak lain tanpa menyatakan sumber secara tepat.
+          </p>
+          <div class="callout-box">
+            <strong>Poin Kunci:</strong> Plagiarisme bukan hanya soal menyalin teks secara persis (*copy-paste*), tetapi juga mencuri struktur argumen, data penelitian, hingga kode program tanpa atribusi yang sah.
+          </div>
+          <p>
+            Dampak plagiarisme sangat serius, mulai dari pembatalan nilai tugas, sanksi skorsing akademik, pencabutan gelar, hingga hilangnya kredibilitas intelektual penulis di mata publik.
+          </p>
+        </div>
+      </div>
+      <div class="page-footer">
+        <span>Bab 1 &bull; Pengertian Plagiarisme</span>
+        <span>Halaman 3</span>
+      </div>
+    </section>
+
+    <!-- HALAMAN 4: BAB 2 -->
+    <section class="book-page">
+      <div>
+        <div class="chapter-label">Bab 2</div>
+        <h2 class="h3 page-title">Jenis-Jenis Plagiarisme yang Sering Terjadi</h2>
+        <div class="page-body">
+          <p>
+            Memahami bentuk-bentuk plagiarisme membantu mahasiswa menghindari kesalahan teknis saat menyusun makalah maupun laporan penelitian:
+          </p>
+          <ul>
+            <li class="mb-2"><strong>Plagiarisme Langsung (<em>Direct Plagiarism</em>):</strong> Menyalin kalimat atau paragraf kata demi kata dari sumber tanpa tanda kutip dan tanpa sitasi.</li>
