@@ -1,267 +1,283 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>E-Book Plagiarisme - Riki Martin</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Georgia, serif;
-      background: #e2e8f0;
-      color: #1e293b;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .topbar {
-      background: #fff;
-      padding: 12px 16px;
-      border-bottom: 1px solid #cbd5e1;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: system-ui, sans-serif;
-    }
-    .badge {
-      background: #dbeafe;
-      color: #1e3a8a;
-      padding: 4px 10px;
-      border-radius: 99px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .stage {
-      max-width: 760px;
-      width: 100%;
-      margin: 16px auto;
-      padding: 0 12px;
-      flex: 1;
-      display: flex;
-      align-items: center;
-    }
-    .page {
-      background: #fffdf9;
-      border: 1px solid #cbd5e1;
-      border-left: 10px solid #1e3a8a;
-      border-radius: 6px 14px 14px 6px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
-      width: 100%;
-      min-height: 490px;
-      padding: 28px 22px;
-      display: none;
-      flex-direction: column;
-      justify-content: space-between;
-      animation: flip 0.35s ease;
-    }
-    .page.active { display: flex; }
-    @keyframes flip {
-      from { opacity: 0.2; transform: translateX(18px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-    .cover {
-      background: linear-gradient(145deg, #1e3a8a, #0f172a);
-      color: #fff;
-      border-left: 12px solid #f59e0b;
-      text-align: center;
-      justify-content: center;
-    }
-    .pill {
-      display: inline-block;
-      background: rgba(255,255,255,0.15);
-      border: 1px solid rgba(255,255,255,0.3);
-      padding: 5px 14px;
-      border-radius: 99px;
-      font-family: system-ui, sans-serif;
-      font-size: 12px;
-      letter-spacing: 1px;
-    }
-    h1 { font-size: 28px; margin: 16px 0 12px; }
-    h2 {
-      font-size: 21px;
-      color: #0f172a;
-      border-bottom: 2px solid #dbeafe;
-      padding-bottom: 8px;
-      margin-top: 0;
-    }
-    .bab {
-      font-family: system-ui, sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      color: #1e3a8a;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 4px;
-    }
-    p, li { font-size: 16px; line-height: 1.7; }
-    .box {
-      background: #f1f5f9;
-      border-left: 4px solid #1e3a8a;
-      padding: 10px 14px;
-      margin: 12px 0;
-      font-size: 15px;
-    }
-    .toc-btn {
-      width: 100%;
-      text-align: left;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      padding: 12px 14px;
-      margin-bottom: 8px;
-      border-radius: 8px;
-      font-family: system-ui, sans-serif;
-      font-size: 14px;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-    }
-    .toc-btn:hover { background: #dbeafe; }
-    .footer-page {
-      font-family: system-ui, sans-serif;
-      font-size: 12px;
-      color: #64748b;
-      border-top: 1px dashed #cbd5e1;
-      padding-top: 10px;
-      margin-top: 16px;
-      display: flex;
-      justify-content: space-between;
-    }
-    .controls {
-      background: #fff;
-      padding: 12px;
-      border-top: 1px solid #cbd5e1;
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      font-family: system-ui, sans-serif;
-    }
-    .btn {
-      padding: 10px 18px;
-      border-radius: 8px;
-      border: 1px solid #1e3a8a;
-      background: #fff;
-      color: #1e3a8a;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-primary { background: #1e3a8a; color: #fff; }
-    .btn-gold {
-      background: #f59e0b;
-      color: #0f172a;
-      border: none;
-      font-size: 15px;
-      padding: 12px 24px;
-    }
-    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mengenal Plagiarisme — E-book</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+:root{--ink:#203047;--muted:#64748b;--paper:#fffdf7;--accent:#176b63;}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#e8f0ee,#dbe5ee);font-family:Georgia,'Times New Roman',serif;color:var(--ink);}
+.topbar{font-family:system-ui,sans-serif;background:#102a43;color:white;padding:16px 20px;}
+.topbar .sub{color:#cbd5e1;font-size:.9rem}
+.shell{max-width:960px;margin:28px auto;padding:0 14px;}
+.book{position:relative;max-width:760px;margin:auto;min-height:580px;background:var(--paper);box-shadow:0 18px 50px #1e293b30;border-radius:12px;overflow:hidden;border:1px solid #d6d3c7;}
+.page{min-height:580px;padding:52px 58px 64px;position:relative;background:linear-gradient(90deg,#f7f2e8 0,#fffdf7 22px);}
+.page[hidden]{display:none!important}
+.page-kicker{font:700 .72rem system-ui,sans-serif;letter-spacing:.16em;color:var(--accent);text-transform:uppercase;margin-bottom:18px}
+h1{font-size:clamp(2.1rem,6vw,3.5rem);line-height:1.08;color:#102a43;margin:22px 0}
+h2{font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.2;color:#102a43;margin:0 0 24px}
+.page-content{font-size:1.05rem;line-height:1.82;text-align:justify;white-space:normal}
+.page-content p{margin:0 0 1rem}
+.page-number{position:absolute;bottom:24px;right:32px;font: .8rem system-ui,sans-serif;color:var(--muted)}
+.cover{display:flex;flex-direction:column;justify-content:center;background:radial-gradient(circle at 85% 15%,#d4e9df 0 14%,transparent 14.5%),linear-gradient(135deg,#fdfbf4,#e8f3ef)}
+.cover .page-kicker{font-size:.85rem}
+.cover h2{font-size:clamp(2rem,6vw,3.6rem);max-width:600px}
+.cover .page-content{max-width:560px}
+.cover .page-content p:first-child{font:600 1.05rem system-ui,sans-serif;color:#176b63;letter-spacing:.04em}
+.controls{max-width:760px;margin:16px auto 0;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:system-ui,sans-serif}
+.controls button{border:0;border-radius:999px;background:#176b63;color:white;padding:11px 20px;font-weight:600}
+.controls button:disabled{opacity:.35;cursor:not-allowed}
+#counter{color:#334155;font-size:.9rem}
+.hint{font: .85rem system-ui,sans-serif;color:#475569;text-align:center;margin:14px 0 28px}
+@media(max-width:600px){.page{padding:34px 25px 58px;min-height:640px}.book{min-height:640px}.page-content{font-size:1rem;line-height:1.72}.controls button{padding:10px 14px}}
+@media print{body{background:white}.topbar,.controls,.hint{display:none}.book{box-shadow:none;border:0;max-width:none}.page{display:block!important;page-break-after:always;min-height:0}}
+</style>
 </head>
 <body>
-  <div class="topbar">
-    <strong style="color:#1e3a8a;">E-Book Literasi Digital</strong>
-    <div>
-      <button class="btn" style="padding:5px 10px;font-size:13px;" onclick="goTo(1)">Daftar Isi</button>
-      <span class="badge" id="ind">Hal. 1 / 7</span>
-    </div>
-  </div>
-
-  <div class="stage" id="stage">
-    <div class="page cover active">
-      <div>
-        <span class="pill">MODUL LITERASI DIGITAL &amp; ETIKA AKADEMIK</span>
-        <h1>Memahami &amp; Menghindari Plagiarisme</h1>
-        <p style="opacity:0.85;">Panduan Praktis Menjaga Integritas Akademik, Teknik Sitasi, dan Pemanfaatan AI Secara Etis</p>
-        <hr style="border-color:rgba(255,255,255,0.2);width:180px;margin:20px auto;" />
-        <p style="color:#fbbf24;font-weight:600;margin-bottom:4px;">Tugas Mata Kuliah Literasi Digital</p>
-        <p style="margin-top:0;margin-bottom:24px;">Penulis: RIKI MARTIN &bull; NIM: 2021212026044</p>
-        <button class="btn btn-gold" onclick="next()">Mulai Membaca &rarr;</button>
-        <p style="font-size:12px;opacity:0.6;margin-top:14px;font-family:system-ui;">Klik tombol atau geser layar kiri/kanan</p>
+<header class="topbar">
+ <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+  <div><strong>E-BOOK PEMBELAJARAN</strong><div class="sub">Literasi Digital • Integritas Akademik</div></div>
+  <span class="badge text-bg-light">Buku Digital</span>
+ </div>
+</header>
+<main class="shell">
+ <div class="book" id="book">
+  
+    <section class="page cover" data-page="0" aria-label="Sampul" >
+      <div class="page-kicker">E-BOOK PEMBELAJARAN • LITERASI DIGITAL</div>
+      <h2>MENGENAL<br>PLAGIARISME</h2>
+      <div class="page-content">
+        <p>Memahami, Mencegah, dan Membangun Integritas Akademik</p>
+        <p style="margin-top:3rem">Disusun oleh: Riki Martin<br>NIM: 2021212026044<br>Program Studi Bisnis Digital • ITB Vinus</p>
       </div>
-    </div>
-
-    <div class="page">
-      <div>
-        <div class="bab">Navigasi</div>
-        <h2>Daftar Isi</h2>
-        <button class="toc-btn" onclick="goTo(2)"><span><b>Bab 1:</b> Pengertian Plagiarisme</span><span>Hal. 3</span></button>
-        <button class="toc-btn" onclick="goTo(3)"><span><b>Bab 2:</b> Jenis-Jenis Plagiarisme</span><span>Hal. 4</span></button>
-        <button class="toc-btn" onclick="goTo(4)"><span><b>Bab 3:</b> Parafrase &amp; Teknik Sitasi</span><span>Hal. 5</span></button>
-        <button class="toc-btn" onclick="goTo(5)"><span><b>Bab 4:</b> Etika AI &amp; Cek Kemiripan</span><span>Hal. 6</span></button>
-        <button class="toc-btn" onclick="goTo(6)"><span><b>Penutup:</b> Daftar Pustaka</span><span>Hal. 7</span></button>
-      </div>
-      <div class="footer-page"><span>Riki Martin (2021212026044)</span><span>Halaman 2</span></div>
-    </div>
-
-    <div class="page">
-      <div>
-        <div class="bab">Bab 1</div>
-        <h2>Pengertian &amp; Ruang Lingkup Plagiarisme</h2>
-        <p><b>Plagiarisme</b> adalah tindakan mengambil, menyalin, atau menggunakan gagasan, tulisan, data, maupun karya orang lain dan mengakuinya sebagai karya sendiri tanpa mencantumkan sumber secara jujur.</p>
-        <p>Berdasarkan Permendiknas No. 17 Tahun 2010, plagiat mencakup perbuatan sengaja maupun tidak sengaja dalam memperoleh nilai karya ilmiah dengan mengutip karya pihak lain tanpa menyatakan sumber secara tepat.</p>
-        <div class="box"><b>Poin Kunci:</b> Plagiarisme mencakup penyalinan teks langsung, pencurian struktur argumen, data penelitian, hingga kode program tanpa atribusi.</div>
-      </div>
-      <div class="footer-page"><span>Bab 1 &bull; Pengertian</span><span>Halaman 3</span></div>
-    </div>
-
-    <div class="page">
-      <div>
-        <div class="bab">Bab 2</div>
-        <h2>Jenis-Jenis Plagiarisme</h2>
-        <ul>
-          <li><b>Plagiarisme Langsung:</b> Menyalin kalimat kata demi kata tanpa tanda kutip dan tanpa sitasi.</li>
-          <li><b>Plagiarisme Mosaik:</b> Menggabungkan potongan kalimat dari beberapa sumber dengan mengganti sinonim kata tanpa mencantumkan sumber.</li>
-          <li><b>Auto-Plagiarisme:</b> Menggunakan kembali karya lama milik sendiri yang sudah pernah dinilai untuk tugas baru tanpa izin.</li>
-          <li><b>Sitasi Tidak Akurat:</b> Lupa menuliskan rujukan atau mencantumkan referensi fiktif.</li>
-        </ul>
-      </div>
-      <div class="footer-page"><span>Bab 2 &bull; Jenis Plagiarisme</span><span>Halaman 4</span></div>
-    </div>
-
-    <div class="page">
-      <div>
-        <div class="bab">Bab 3</div>
-        <h2>Strategi Pencegahan, Parafrase &amp; Sitasi</h2>
-        <ol>
-          <li><b>Kutipan Langsung:</b> Gunakan tanda petik ("...") untuk menyalin definisi persis disertai nama penulis, tahun, dan halaman.</li>
-          <li><b>Parafrase Efektif:</b> Pahami inti bacaan, tutup sumber aslinya, lalu tulis ulang dengan kalimat sendiri beserta sitasinya.</li>
-          <li><b>Manajemen Referensi:</b> Gunakan Zotero atau Mendeley dengan standar APA Style Edisi ke-7.</li>
-        </ol>
-        <div class="box"><b>Contoh Sitasi:</b> Menurut Sugiyono (2019), validitas instrumen menentukan ketepatan data penelitian.</div>
-      </div>
-      <div class="footer-page"><span>Bab 3 &bull; Pencegahan</span><span>Halaman 5</span></div>
-    </div>
-
-    <div class="page">
-      <div>
-        <div class="bab">Bab 4</div>
-        <h2>Etika Penggunaan AI &amp; Cek Kemiripan</h2>
-        <p>Penggunaan AI generatif seperti ChatGPT harus dilakukan secara bertanggung jawab agar terhindar dari plagiarisme AI dan sitasi fiktif:</p>
-        <ul>
-          <li>Gunakan AI hanya sebagai alat bantu diskusi ide dan penyunting bahasa.</li>
-          <li>Verifikasi semua referensi jurnal lewat Google Scholar atau Garuda.</li>
-          <li>Cek tingkat kemiripan naskah menggunakan Turnitin sebelum dikumpulkan.</li>
-        </ul>
-      </div>
-      <div class="footer-page"><span>Bab 4 &bull; Etika AI</span><span>Halaman 6</span></div>
-    </div>
-
-    <div class="page">
-      <div>
-        <div class="bab">Referensi</div>
-        <h2>Daftar Pustaka</h2>
-        <p>American Psychological Association. (2020). <i>Publication manual of the American Psychological Association</i> (7th ed.).</p>
-        <p>Kemendiknas RI. (2010). <i>Permendiknas Nomor 17 Tahun 2010 tentang Pencegahan dan Penanggulangan Plagiat di Perguruan Tinggi</i>.</p>
-        <p>Neville, C. (2016). <i>The complete guide to referencing and avoiding plagiarism</i> (3rd ed.). Open University Press.</p>
-        <p>Sugiyono. (2019). <i>Metode penelitian kuantitatif, kualitatif, dan R&amp;D</i>. Alfabeta.</p>
-      </div>
-      <div class="footer-page"><span>Daftar Pustaka</span><span>Halaman 7</span></div>
+      <div class="page-number">1 / 36</div>
+    </section>
+    <section class="page cover" data-page="1" aria-label="Halaman 2" hidden >
+      <div class="page-kicker">PENGANTAR</div>
+      <h2>Kata Pengantar</h2>
+      <div class="page-content"><p>Puji syukur ke hadirat Tuhan Yang Maha Esa karena e-book berjudul “Mengenal Plagiarisme: Memahami, Mencegah, dan Membangun Integritas Akademik” dapat disusun sebagai bahan pembelajaran. E-book ini membahas pengertian plagiarisme, bentuk-bentuknya, alasan seseorang melakukannya, cara menggunakan sumber secara benar, serta peran teknologi dan kecerdasan buatan dalam menjaga kejujuran akademik.</p><p>Di era digital, informasi dapat ditemukan dan disalin dengan sangat mudah. Kemudahan tersebut perlu diimbangi dengan sikap kritis, tanggung jawab, dan penghargaan terhadap karya orang lain. Semoga e-book ini membantu pembaca memahami bahwa mencantumkan sumber bukan sekadar aturan penulisan, melainkan bentuk penghormatan terhadap pemikiran dan usaha orang lain.</p><p>Materi disusun untuk tujuan pembelajaran. Pembaca tetap perlu menyesuaikan tata cara sitasi dengan pedoman dosen atau institusi masing-masing.</p></div>
+      <div class="page-number">2 / 36</div>
+    </section>
+    <section class="page " data-page="2" aria-label="Halaman 2" hidden>
+      <div class="page-kicker">PENGANTAR</div>
+      <h2>Daftar Isi</h2>
+      <div class="page-content"><p>Kata Pengantar<br>Bab 1 — Mengenal Plagiarisme<br>Bab 2 — Bentuk-Bentuk Plagiarisme<br>Bab 3 — Mengapa Plagiarisme Terjadi?<br>Bab 4 — Dampak Plagiarisme<br>Bab 5 — Cara Mengutip dan Menulis Parafrasa<br>Bab 6 — Menyusun Daftar Pustaka<br>Bab 7 — Plagiarisme di Era Digital dan Penggunaan AI<br>Bab 8 — Strategi Mencegah Plagiarisme<br>Bab 9 — Contoh Kasus dan Latihan<br>Penutup<br>Glosarium<br>Daftar Pustaka</p></div>
+      <div class="page-number">3 / 36</div>
+    </section>
+    <section class="page " data-page="3" aria-label="Halaman 3" hidden>
+      <div class="page-kicker">BAB 1 — MENGENAL PLAGIARISME</div>
+      <h2>1.1 Pengertian Plagiarisme</h2>
+      <div class="page-content"><p>Plagiarisme adalah tindakan menggunakan kata-kata, gagasan, data, karya, atau hasil pemikiran pihak lain seolah-olah merupakan hasil sendiri tanpa memberikan pengakuan sumber yang layak. Dalam lingkungan perguruan tinggi di Indonesia, Permendiknas Nomor 17 Tahun 2010 mendefinisikan plagiat sebagai perbuatan sengaja atau tidak sengaja untuk memperoleh atau mencoba memperoleh kredit atau nilai atas karya ilmiah dengan mengutip sebagian atau seluruh karya pihak lain yang diakui sebagai karya sendiri tanpa menyatakan sumber secara tepat dan memadai (Kementerian Pendidikan Nasional, 2010).</p><p>Dengan demikian, plagiarisme tidak hanya berkaitan dengan menyalin kalimat secara utuh. Mengambil ide, teori, data, gambar, tabel, atau susunan pemikiran orang lain tanpa pengakuan juga dapat menjadi masalah. Hal penting yang perlu diperhatikan adalah kejelasan mengenai bagian mana yang berasal dari sumber dan bagian mana yang merupakan analisis penulis sendiri.</p></div>
+      <div class="page-number">4 / 36</div>
+    </section>
+    <section class="page " data-page="4" aria-label="Halaman 4" hidden>
+      <div class="page-kicker">BAB 1 — MENGENAL PLAGIARISME</div>
+      <h2>1.2 Mengapa Sumber Harus Diakui?</h2>
+      <div class="page-content"><p>Setiap karya ilmiah dibangun dari pengetahuan yang telah dikembangkan sebelumnya. Ketika penulis menggunakan sumber, ia perlu menunjukkan asal informasi tersebut agar pembaca dapat memeriksa dan menelusurinya. Sitasi juga membantu membedakan pendapat penulis dengan pendapat atau temuan pihak lain.</p><p>Mengakui sumber bukan berarti mengurangi nilai karya. Justru, penggunaan referensi yang tepat menunjukkan bahwa penulis melakukan proses membaca, membandingkan, dan mengembangkan gagasan secara bertanggung jawab.</p></div>
+      <div class="page-number">5 / 36</div>
+    </section>
+    <section class="page " data-page="5" aria-label="Halaman 5" hidden>
+      <div class="page-kicker">BAB 1 — MENGENAL PLAGIARISME</div>
+      <h2>1.3 Plagiarisme dan Hak Cipta</h2>
+      <div class="page-content"><p>Plagiarisme dan pelanggaran hak cipta saling berkaitan, tetapi keduanya bukan istilah yang sepenuhnya sama. Plagiarisme terutama menyangkut pengakuan atau atribusi atas karya dan gagasan. Hak cipta berkaitan dengan hak hukum pencipta atas ciptaannya. Suatu penggunaan karya untuk pendidikan atau penulisan ilmiah memiliki ketentuan tersendiri; Pasal 44 Undang-Undang Nomor 28 Tahun 2014 mengatur penggunaan tertentu dengan syarat, antara lain, sumber disebutkan secara lengkap dan kepentingan wajar pencipta tidak dirugikan. Karena itu, mencantumkan sumber tetap penting, tetapi tidak otomatis membolehkan semua bentuk penyalinan.</p></div>
+      <div class="page-number">6 / 36</div>
+    </section>
+    <section class="page " data-page="6" aria-label="Halaman 6" hidden>
+      <div class="page-kicker">BAB 2 — BENTUK-BENTUK PLAGIARISME</div>
+      <h2>2.1 Menyalin Langsung Tanpa Sitasi</h2>
+      <div class="page-content"><p>Bentuk ini terjadi ketika penulis mengambil kalimat atau paragraf dari sumber, lalu memasukkannya ke dalam tugas tanpa tanda kutip dan tanpa menyebutkan sumber. Mengganti beberapa kata saja tidak serta-merta menjadikan tulisan tersebut karya sendiri. Jika susunan dan pilihan kata masih sangat dekat dengan sumber, penulis perlu menggunakan kutipan langsung secara benar atau menulis ulang dengan pemahaman sendiri disertai sitasi.</p></div>
+      <div class="page-number">7 / 36</div>
+    </section>
+    <section class="page " data-page="7" aria-label="Halaman 7" hidden>
+      <div class="page-kicker">BAB 2 — BENTUK-BENTUK PLAGIARISME</div>
+      <h2>2.2 Mengambil Gagasan atau Data</h2>
+      <div class="page-content"><p>Plagiarisme dapat terjadi meskipun tidak ada kalimat yang disalin. Contohnya adalah memakai teori, hasil penelitian, angka statistik, diagram, atau gagasan khas dari penulis lain tanpa menyebutkan asalnya. Data dan gagasan tetap memerlukan pengakuan sumber meskipun telah dijelaskan menggunakan kalimat sendiri.</p></div>
+      <div class="page-number">8 / 36</div>
+    </section>
+    <section class="page " data-page="8" aria-label="Halaman 8" hidden>
+      <div class="page-kicker">BAB 2 — BENTUK-BENTUK PLAGIARISME</div>
+      <h2>2.3 Parafrasa yang Tidak Memadai</h2>
+      <div class="page-content"><p>Parafrasa adalah menyampaikan kembali gagasan sumber dengan struktur dan bahasa sendiri. Parafrasa yang hanya mengganti sinonim, tetapi mempertahankan pola kalimat sumber, merupakan praktik yang tidak baik. Parafrasa juga tetap harus disertai sitasi karena gagasan dasarnya berasal dari penulis lain.</p></div>
+      <div class="page-number">9 / 36</div>
+    </section>
+    <section class="page " data-page="9" aria-label="Halaman 9" hidden>
+      <div class="page-kicker">BAB 2 — BENTUK-BENTUK PLAGIARISME</div>
+      <h2>2.4 Plagiarisme Diri dan Kolaborasi</h2>
+      <div class="page-content"><p>Penggunaan kembali bagian tulisan sendiri yang telah dipublikasikan tanpa penjelasan dapat disebut daur ulang teks atau plagiarisme diri dalam konteks tertentu. Committee on Publication Ethics (COPE) membedakan daur ulang teks dari plagiarisme terhadap karya orang lain dan menekankan bahwa penilaiannya perlu mempertimbangkan konteks, jumlah teks, pengungkapan sumber, serta kebijakan penerbit (COPE, 2016). Selain itu, mengumpulkan tugas kelompok dengan mencantumkan nama orang yang tidak berkontribusi atau mengambil bagian kerja anggota lain tanpa persetujuan juga bertentangan dengan etika kolaborasi.</p></div>
+      <div class="page-number">10 / 36</div>
+    </section>
+    <section class="page " data-page="10" aria-label="Halaman 10" hidden>
+      <div class="page-kicker">BAB 3 — MENGAPA PLAGIARISME TERJADI?</div>
+      <h2>3.1 Kurangnya Pemahaman</h2>
+      <div class="page-content"><p>Sebagian pelajar dan mahasiswa belum memahami perbedaan kutipan langsung, parafrasa, ringkasan, dan pendapat pribadi. Akibatnya, mereka menganggap bahwa mengubah beberapa kata sudah cukup untuk menjadikan suatu tulisan sebagai karya sendiri.</p></div>
+      <div class="page-number">11 / 36</div>
+    </section>
+    <section class="page " data-page="11" aria-label="Halaman 11" hidden>
+      <div class="page-kicker">BAB 3 — MENGAPA PLAGIARISME TERJADI?</div>
+      <h2>3.2 Tekanan Waktu dan Target</h2>
+      <div class="page-content"><p>Tugas yang menumpuk, kebiasaan menunda, dan keinginan memperoleh nilai tinggi dapat mendorong seseorang mengambil jalan pintas. Kondisi tersebut bukan pembenaran untuk melakukan plagiarisme. Pengelolaan waktu dan penyusunan kerangka sejak awal dapat membantu mengurangi tekanan.</p></div>
+      <div class="page-number">12 / 36</div>
+    </section>
+    <section class="page " data-page="12" aria-label="Halaman 12" hidden>
+      <div class="page-kicker">BAB 3 — MENGAPA PLAGIARISME TERJADI?</div>
+      <h2>3.3 Kemudahan Akses Digital</h2>
+      <div class="page-content"><p>Internet menyediakan banyak artikel, jurnal, buku, gambar, dan materi pembelajaran. Fitur salin-tempel membuat informasi mudah dipindahkan, tetapi kemudahan teknis tidak menghilangkan kewajiban untuk menghargai sumber. Penulis perlu mencatat informasi bibliografi sejak pertama kali membaca referensi.</p></div>
+      <div class="page-number">13 / 36</div>
+    </section>
+    <section class="page " data-page="13" aria-label="Halaman 13" hidden>
+      <div class="page-kicker">BAB 4 — DAMPAK PLAGIARISME</div>
+      <h2>4.1 Dampak bagi Mahasiswa</h2>
+      <div class="page-content"><p>Plagiarisme dapat menghambat kemampuan berpikir kritis, membaca, menulis, dan menyusun argumen. Mahasiswa mungkin menyelesaikan tugas dengan cepat, tetapi kehilangan kesempatan untuk memahami materi dan mengembangkan kemampuan akademik.</p></div>
+      <div class="page-number">14 / 36</div>
+    </section>
+    <section class="page " data-page="14" aria-label="Halaman 14" hidden>
+      <div class="page-kicker">BAB 4 — DAMPAK PLAGIARISME</div>
+      <h2>4.2 Dampak bagi Institusi dan Masyarakat</h2>
+      <div class="page-content"><p>Jika plagiarisme dibiarkan, kepercayaan terhadap karya ilmiah dan lembaga pendidikan dapat menurun. Penelitian yang tidak jujur juga dapat menyebarkan informasi yang tidak dapat dipertanggungjawabkan. Dalam dunia kerja, kebiasaan mengambil karya tanpa izin atau pengakuan dapat merusak reputasi profesional.</p></div>
+      <div class="page-number">15 / 36</div>
+    </section>
+    <section class="page " data-page="15" aria-label="Halaman 15" hidden>
+      <div class="page-kicker">BAB 4 — DAMPAK PLAGIARISME</div>
+      <h2>4.3 Konsekuensi Akademik</h2>
+      <div class="page-content"><p>Konsekuensi ditentukan oleh peraturan dan kebijakan institusi, tingkat pelanggaran, serta proses pemeriksaan yang berlaku. Permendiknas Nomor 17 Tahun 2010 mengatur pencegahan dan penanggulangan plagiat di perguruan tinggi. Mahasiswa perlu membaca pedoman akademik kampus dan berkonsultasi dengan dosen jika ragu mengenai cara mengutip.</p></div>
+      <div class="page-number">16 / 36</div>
+    </section>
+    <section class="page " data-page="16" aria-label="Halaman 16" hidden>
+      <div class="page-kicker">BAB 5 — CARA MENGUTIP DAN MENULIS PARAFRASA</div>
+      <h2>5.1 Kutipan Langsung</h2>
+      <div class="page-content"><p>Kutipan langsung menggunakan kata-kata sumber sebagaimana aslinya. Bagian yang dikutip perlu diberi tanda kutip (untuk kutipan pendek) atau format kutipan blok (untuk kutipan panjang), disertai sitasi sesuai gaya yang diminta. Cantumkan nomor halaman jika diwajibkan oleh gaya sitasi yang digunakan.</p></div>
+      <div class="page-number">17 / 36</div>
+    </section>
+    <section class="page " data-page="17" aria-label="Halaman 17" hidden>
+      <div class="page-kicker">BAB 5 — CARA MENGUTIP DAN MENULIS PARAFRASA</div>
+      <h2>5.2 Parafrasa yang Benar</h2>
+      <div class="page-content"><p>Langkah sederhana membuat parafrasa: (1) baca sumber sampai memahami maknanya; (2) tutup atau jauhkan teks sumber; (3) jelaskan kembali gagasan dengan susunan kalimat sendiri; (4) bandingkan dengan sumber untuk memastikan maknanya tidak berubah dan kalimatnya tidak terlalu mirip; (5) tetap cantumkan sitasi.</p></div>
+      <div class="page-number">18 / 36</div>
+    </section>
+    <section class="page " data-page="18" aria-label="Halaman 18" hidden>
+      <div class="page-kicker">BAB 5 — CARA MENGUTIP DAN MENULIS PARAFRASA</div>
+      <h2>5.3 Contoh Parafrasa</h2>
+      <div class="page-content"><p>Contoh kalimat sumber: “Pencegahan plagiat merupakan tindakan preventif yang bertujuan agar plagiat tidak terjadi di lingkungan perguruan tinggi.”</p><p>Contoh parafrasa: Perguruan tinggi perlu melakukan langkah-langkah pencegahan sejak awal agar warga kampus memahami dan menghindari praktik plagiarisme (Kementerian Pendidikan Nasional, 2010).</p><p>Contoh ini merupakan parafrasa sederhana dari gagasan peraturan. Dalam tugas nyata, pastikan detail sumber dan format sitasi mengikuti pedoman dosen.</p></div>
+      <div class="page-number">19 / 36</div>
+    </section>
+    <section class="page " data-page="19" aria-label="Halaman 19" hidden>
+      <div class="page-kicker">BAB 5 — CARA MENGUTIP DAN MENULIS PARAFRASA</div>
+      <h2>5.4 Catatan Penting</h2>
+      <div class="page-content"><p>Parafrasa tidak menghapus kewajiban menyebut sumber. Ringkasan, terjemahan, dan penggunaan gagasan orang lain juga perlu diberi atribusi. Untuk fakta umum yang benar-benar sudah menjadi pengetahuan umum, sitasi mungkin tidak selalu diperlukan, tetapi batas pengetahuan umum dapat berbeda menurut bidang. Jika ragu, cantumkan sumber.</p></div>
+      <div class="page-number">20 / 36</div>
+    </section>
+    <section class="page " data-page="20" aria-label="Halaman 20" hidden>
+      <div class="page-kicker">BAB 6 — MENYUSUN DAFTAR PUSTAKA</div>
+      <h2>6.1 Fungsi Daftar Pustaka</h2>
+      <div class="page-content"><p>Daftar pustaka berisi informasi sumber yang dirujuk dalam tulisan. Daftar ini membantu pembaca menemukan kembali buku, artikel, peraturan, atau laman yang digunakan penulis. Setiap sitasi dalam teks harus dapat dicocokkan dengan entri daftar pustaka, dan sumber yang dicantumkan harus benar-benar digunakan.</p></div>
+      <div class="page-number">21 / 36</div>
+    </section>
+    <section class="page " data-page="21" aria-label="Halaman 21" hidden>
+      <div class="page-kicker">BAB 6 — MENYUSUN DAFTAR PUSTAKA</div>
+      <h2>6.2 Unsur Referensi</h2>
+      <div class="page-content"><p>Unsur yang biasanya diperlukan meliputi nama penulis atau lembaga, tahun terbit, judul, penerbit atau nama jurnal, volume dan nomor jika ada, halaman, serta DOI atau URL jika relevan. Susunan dan tanda baca berbeda menurut gaya APA, IEEE, Chicago, atau pedoman kampus.</p></div>
+      <div class="page-number">22 / 36</div>
+    </section>
+    <section class="page " data-page="22" aria-label="Halaman 22" hidden>
+      <div class="page-kicker">BAB 6 — MENYUSUN DAFTAR PUSTAKA</div>
+      <h2>6.3 Contoh Referensi dalam E-book Ini</h2>
+      <div class="page-content"><p>Kementerian Pendidikan Nasional. (2010). Peraturan Menteri Pendidikan Nasional Nomor 17 Tahun 2010 tentang Pencegahan dan Penanggulangan Plagiat di Perguruan Tinggi.</p><p>Republik Indonesia. (2014). Undang-Undang Nomor 28 Tahun 2014 tentang Hak Cipta.</p><p>Committee on Publication Ethics. (2016). Text recycling guidelines.</p></div>
+      <div class="page-number">23 / 36</div>
+    </section>
+    <section class="page " data-page="23" aria-label="Halaman 23" hidden>
+      <div class="page-kicker">BAB 7 — PLAGIARISME DI ERA DIGITAL DAN PENGGUNAAN AI</div>
+      <h2>7.1 Tantangan di Ruang Digital</h2>
+      <div class="page-content"><p>Konten digital dapat disalin, diubah, dan disebarkan dalam hitungan detik. Gambar, video, musik, infografik, kode program, dan tulisan tetap memiliki pencipta atau sumber. Sebelum menggunakannya, periksa izin, lisensi, ketentuan penggunaan, serta kewajiban atribusi.</p></div>
+      <div class="page-number">24 / 36</div>
+    </section>
+    <section class="page " data-page="24" aria-label="Halaman 24" hidden>
+      <div class="page-kicker">BAB 7 — PLAGIARISME DI ERA DIGITAL DAN PENGGUNAAN AI</div>
+      <h2>7.2 Menggunakan AI secara Bertanggung Jawab</h2>
+      <div class="page-content"><p>AI dapat membantu mencari ide, membuat kerangka, menjelaskan konsep, atau memperbaiki tata bahasa. Namun, keluaran AI tidak boleh langsung dianggap benar atau otomatis menjadi karya orisinal. Periksa fakta, telusuri sumber asli, dan ikuti kebijakan dosen atau kampus mengenai pengungkapan penggunaan AI.</p></div>
+      <div class="page-number">25 / 36</div>
+    </section>
+    <section class="page " data-page="25" aria-label="Halaman 25" hidden>
+      <div class="page-kicker">BAB 7 — PLAGIARISME DI ERA DIGITAL DAN PENGGUNAAN AI</div>
+      <h2>7.3 AI Bukan Pengganti Tanggung Jawab Penulis</h2>
+      <div class="page-content"><p>Penulis tetap bertanggung jawab atas isi tugas yang dikumpulkan. Jangan meminta AI membuat referensi palsu, jangan mengaku telah membaca sumber yang sebenarnya tidak dibaca, dan jangan menyerahkan hasil AI tanpa pemeriksaan. Jika kampus meminta pengungkapan penggunaan AI, jelaskan alat dan bentuk bantuan yang digunakan secara jujur.</p></div>
+      <div class="page-number">26 / 36</div>
+    </section>
+    <section class="page " data-page="26" aria-label="Halaman 26" hidden>
+      <div class="page-kicker">BAB 8 — STRATEGI MENCEGAH PLAGIARISME</div>
+      <h2>8.1 Sebelum Menulis</h2>
+      <div class="page-content"><p>Pahami instruksi tugas, tentukan topik, buat kerangka, dan cari sumber yang relevan serta dapat dipercaya. Catat penulis, tahun, judul, halaman, dan tautan sumber. Pisahkan catatan kutipan langsung dari catatan pemahaman pribadi agar tidak tertukar.</p></div>
+      <div class="page-number">27 / 36</div>
+    </section>
+    <section class="page " data-page="27" aria-label="Halaman 27" hidden>
+      <div class="page-kicker">BAB 8 — STRATEGI MENCEGAH PLAGIARISME</div>
+      <h2>8.2 Saat Menulis</h2>
+      <div class="page-content"><p>Gunakan kutipan langsung hanya ketika diperlukan. Utamakan penjelasan dengan bahasa sendiri berdasarkan pemahaman. Tambahkan sitasi setiap kali memakai gagasan, data, atau pernyataan yang berasal dari sumber tertentu. Jangan menunda pencatatan sitasi sampai tulisan selesai.</p></div>
+      <div class="page-number">28 / 36</div>
+    </section>
+    <section class="page " data-page="28" aria-label="Halaman 28" hidden>
+      <div class="page-kicker">BAB 8 — STRATEGI MENCEGAH PLAGIARISME</div>
+      <h2>8.3 Sebelum Mengumpulkan</h2>
+      <div class="page-content"><p>Baca ulang naskah, cocokkan sitasi dengan daftar pustaka, periksa tanda kutip, dan pastikan gambar atau tabel memiliki keterangan sumber. Perangkat pemeriksa kemiripan dapat membantu menemukan bagian yang perlu diperiksa, tetapi angka kemiripan bukan penentu tunggal plagiarisme. Tinjau konteks setiap kecocokan dan ikuti pedoman institusi.</p></div>
+      <div class="page-number">29 / 36</div>
+    </section>
+    <section class="page " data-page="29" aria-label="Halaman 29" hidden>
+      <div class="page-kicker">BAB 9 — CONTOH KASUS DAN LATIHAN</div>
+      <h2>9.1 Kasus 1: Menyalin Artikel</h2>
+      <div class="page-content"><p>Seorang mahasiswa menyalin dua paragraf dari artikel internet ke dalam makalah tanpa tanda kutip dan tanpa mencantumkan sumber. Tindakan ini termasuk bentuk plagiarisme karena kata-kata sumber digunakan seolah-olah merupakan tulisan sendiri.</p></div>
+      <div class="page-number">30 / 36</div>
+    </section>
+    <section class="page " data-page="30" aria-label="Halaman 30" hidden>
+      <div class="page-kicker">BAB 9 — CONTOH KASUS DAN LATIHAN</div>
+      <h2>9.2 Kasus 2: Mengganti Beberapa Kata</h2>
+      <div class="page-content"><p>Seorang mahasiswa mengganti beberapa kata dari paragraf jurnal, tetapi urutan dan struktur kalimatnya tetap sama serta tidak memberi sitasi. Tindakan ini belum menjadi parafrasa yang memadai. Mahasiswa perlu memahami gagasan, menuliskannya kembali dengan struktur sendiri, dan mencantumkan sumber.</p></div>
+      <div class="page-number">31 / 36</div>
+    </section>
+    <section class="page " data-page="31" aria-label="Halaman 31" hidden>
+      <div class="page-kicker">BAB 9 — CONTOH KASUS DAN LATIHAN</div>
+      <h2>9.3 Kasus 3: Menggunakan AI</h2>
+      <div class="page-content"><p>Seorang mahasiswa meminta AI membuat ringkasan, lalu memasukkannya ke tugas tanpa memeriksa kebenaran informasi dan tanpa mengikuti aturan kampus tentang penggunaan AI. Tindakan ini berisiko menghasilkan informasi keliru dan melanggar ketentuan akademik. Solusinya adalah memeriksa sumber asli, mengolah hasil dengan pemahaman sendiri, dan mengungkapkan penggunaan AI jika diwajibkan.</p></div>
+      <div class="page-number">32 / 36</div>
+    </section>
+    <section class="page " data-page="32" aria-label="Halaman 32" hidden>
+      <div class="page-kicker">BAB 9 — CONTOH KASUS DAN LATIHAN</div>
+      <h2>9.4 Latihan Refleksi</h2>
+      <div class="page-content"><p>1. Apa perbedaan kutipan langsung dan parafrasa?<br>2. Mengapa parafrasa tetap membutuhkan sitasi?<br>3. Sebutkan tiga langkah untuk mencegah plagiarisme sebelum tugas dikumpulkan.<br>4. Mengapa hasil pemeriksa kemiripan tidak boleh dijadikan satu-satunya dasar penilaian?<br>5. Bagaimana cara menggunakan AI tanpa mengabaikan tanggung jawab sebagai penulis?</p><p>Jawaban dapat dikembangkan berdasarkan pembahasan setiap bab dan pedoman akademik yang berlaku.</p></div>
+      <div class="page-number">33 / 36</div>
+    </section>
+    <section class="page " data-page="33" aria-label="Halaman 33" hidden>
+      <div class="page-kicker">PENUTUP</div>
+      <h2>Kesimpulan</h2>
+      <div class="page-content"><p>Plagiarisme merupakan persoalan kejujuran dan tanggung jawab dalam menghasilkan karya. Tindakan ini dapat berupa menyalin tulisan, mengambil gagasan atau data, membuat parafrasa yang terlalu dekat dengan sumber, maupun menggunakan kembali karya tanpa pengungkapan yang semestinya. Pencegahannya dimulai dari memahami aturan, mencatat referensi, mengutip secara tepat, menulis berdasarkan pemahaman sendiri, dan memeriksa kembali naskah.</p><p>Teknologi digital dan AI dapat mendukung proses belajar, tetapi tidak menggantikan tanggung jawab penulis. Karya yang baik bukan hanya terlihat rapi, melainkan juga menunjukkan proses berpikir yang jujur dan menghargai kontribusi orang lain.</p></div>
+      <div class="page-number">34 / 36</div>
+    </section>
+    <section class="page " data-page="34" aria-label="Halaman 34" hidden>
+      <div class="page-kicker">PENUTUP</div>
+      <h2>Glosarium</h2>
+      <div class="page-content"><p>Atribusi: pengakuan atau pencantuman pihak yang menjadi sumber karya atau gagasan.<br>Daftar pustaka: daftar sumber yang dirujuk dalam sebuah tulisan.<br>Kutipan langsung: pengambilan kata-kata sumber secara persis dengan penandaan yang sesuai.<br>Parafrasa: penyampaian kembali gagasan sumber menggunakan susunan kalimat sendiri, tetap disertai sitasi.<br>Plagiat: penggunaan karya atau bagian karya pihak lain yang diakui sebagai karya sendiri tanpa menyatakan sumber secara tepat dan memadai.<br>Sitasi: penunjuk sumber yang digunakan dalam tulisan.</p></div>
+      <div class="page-number">35 / 36</div>
+    </section>
+    <section class="page " data-page="35" aria-label="Halaman 35" hidden>
+      <div class="page-kicker">PENUTUP</div>
+      <h2>Daftar Pustaka</h2>
+      <div class="page-content"><p>Committee on Publication Ethics. (2016). Text recycling guidelines. https://publicationethics.org/resources/guidelines/text-recycling-guidelines</p><p>Kementerian Pendidikan Nasional. (2010). Peraturan Menteri Pendidikan Nasional Nomor 17 Tahun 2010 tentang Pencegahan dan Penanggulangan Plagiat di Perguruan Tinggi. https://peraturan.bpk.go.id/Details/163898/permendikbud-no-17-tahun-2010</p><p>Republik Indonesia. (2014). Undang-Undang Nomor 28 Tahun 2014 tentang Hak Cipta, khususnya Pasal 44. https://peraturan.bpk.go.id/ (Cari: UU Nomor 28 Tahun 2014 tentang Hak Cipta)</p><p>Catatan: Periksa kembali pedoman sitasi yang diwajibkan oleh dosen atau kampus sebelum naskah dikumpulkan.</p></div>
+      <div class="page-number">36 / 36</div>
+    </section>
+ </div>
+ <div class="controls">
+  <button id="prev" type="button" disabled>← Sebelumnya</button>
+  <span id="counter">Halaman 1 dari 36</span>
+  <button id="next" type="button">Berikutnya →</button>
+ </div>
+ <p class="hint">Gunakan tombol untuk berpindah halaman. File ini dapat dibuka di browser dan diunggah sebagai <code>index.html</code> ke GitHub Pages.</p>
+</main>
 <script>
-var p=document.querySelectorAll(".page"),i=0,sx=0;
-function sh(){for(var j=0;j<p.length;j++)p[j].classList.toggle("active",j===i);if(document.getElementById("pB"))document.getElementById("pB").disabled=i===0;if(document.getElementById("nB"))document.getElementById("nB").disabled=i===p.length-1;if(document.getElementById("ind"))document.getElementById("ind").textContent="Hal. "+(i+1)+" / "+p.length}
-function nxt(){if(i<p.length-1){i++;sh()}}function prv(){if(i>0){i--;sh()}}function go(n){if(n>=0&&n<p.length){i=n;sh()}}
-var s=document.getElementById("st");if(s){s.addEventListener("touchstart",function(e){sx=e.changedTouches[0].screenX},{passive:true});s.addEventListener("touchend",function(e){var ex=e.changedTouches[0].screenX;if(sx-ex>45)nxt();if(ex-sx>45)prv()},{passive:true})}
+const pages=[...document.querySelectorAll('.page')];
+let current=0;
+const counter=document.getElementById('counter'),prev=document.getElementById('prev'),next=document.getElementById('next');
+function showPage(n){current=Math.max(0,Math.min(pages.length-1,n));pages.forEach((p,i)=>p.hidden=i!==current);counter.textContent=`Halaman ${current+1} dari ${pages.length}`;prev.disabled=current===0;next.disabled=current===pages.length-1;}
+prev.addEventListener('click',()=>showPage(current-1));next.addEventListener('click',()=>showPage(current+1));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')showPage(current+1);if(e.key==='ArrowLeft')showPage(current-1);});
 </script>
-</body>
-</html>
+</body></html>
