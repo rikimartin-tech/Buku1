@@ -257,3 +257,11 @@
         <p>Sugiyono. (2019). <i>Metode penelitian kuantitatif, kualitatif, dan R&amp;D</i>. Alfabeta.</p>
       </div>
       <div class="footer-page"><span>Daftar Pustaka</span><span>Halaman 7</span></div>
+<script>
+var p=document.querySelectorAll(".page"),i=0,sx=0;
+function sh(){for(var j=0;j<p.length;j++)p[j].classList.toggle("active",j===i);if(document.getElementById("pB"))document.getElementById("pB").disabled=i===0;if(document.getElementById("nB"))document.getElementById("nB").disabled=i===p.length-1;if(document.getElementById("ind"))document.getElementById("ind").textContent="Hal. "+(i+1)+" / "+p.length}
+function nxt(){if(i<p.length-1){i++;sh()}}function prv(){if(i>0){i--;sh()}}function go(n){if(n>=0&&n<p.length){i=n;sh()}}
+var s=document.getElementById("st");if(s){s.addEventListener("touchstart",function(e){sx=e.changedTouches[0].screenX},{passive:true});s.addEventListener("touchend",function(e){var ex=e.changedTouches[0].screenX;if(sx-ex>45)nxt();if(ex-sx>45)prv()},{passive:true})}
+</script>
+</body>
+</html>
